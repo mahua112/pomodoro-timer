@@ -1,0 +1,204 @@
+:root {
+  --bg-dark: #1f1410;
+  --glass: rgba(60, 40, 30, 0.65);
+  --accent: #ff8fa3;
+  --white: #ffffff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  height: 100vh;
+  background: linear-gradient(180deg, #1c120e, #3b2a22);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--white);
+}
+
+/* Top Bar */
+.top-bar {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 16px;
+  padding: 8px 18px;
+  background: rgba(0, 0, 0, 0.4);
+  border-radius: 20px;
+  backdrop-filter: blur(10px);
+}
+
+.top-bar span {
+  opacity: 0.7;
+  cursor: pointer;
+}
+
+.top-bar .active {
+  color: var(--accent);
+  opacity: 1;
+}
+ 
+/* Fullscreen timer for Clock mode */
+.fullscreen-clock-mode {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 180px; /* aur bada time */
+  font-weight: 900;
+  color: var(--white);
+  z-index: 1000;
+  text-align: center;
+  pointer-events: none; /* click pass through, no buttons */
+}
+
+
+/* Main Card with better glass effect */
+.card {
+  width: 560px;          /* thoda bada */
+  max-width: 90%;
+  background: rgba(255,255,255,0.08); /* soft glass */
+  backdrop-filter: saturate(180%) blur(25px);
+  border-radius: 28px;
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+  padding: 50px 35px;   /* thoda padding bada kiya */
+  color: var(--white);
+}
+
+/* Timer */
+.timer {
+  font-size: 88px;            /* bada font */
+  font-weight: 800;           /* mota font */
+  font-family: 'Segoe UI', 'Arial Black', sans-serif; /* thick stylish font */
+  margin-bottom: 30px;        /* thoda gap bottom */
+}
+
+
+/* Mode Buttons */
+.modes {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 26px;
+}
+
+.modes button {
+  padding: 8px 16px;
+  border-radius: 16px;
+  border: none;
+  background: rgba(255,255,255,0.15);
+  color: var(--white);
+  cursor: pointer;
+}
+
+/* Controls */
+.controls {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 28px;
+}
+
+.controls button {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  background: black;
+  color: white;
+  cursor: pointer;
+}
+
+/* Quote Box */
+.quote-box {
+  background: rgba(0,0,0,0.35);
+  padding: 16px;
+  border-radius: 18px;
+  font-size: 14px;
+}
+
+/* Bottom Bar */
+.bottom-bar {
+  position: fixed;
+  bottom: 24px;
+  display: flex;
+  gap: 16px;
+  padding: 10px 18px;
+  background: rgba(0,0,0,0.45);
+  border-radius: 22px;
+  backdrop-filter: blur(12px);
+}
+
+.bottom-bar button {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.popup {
+  position: fixed;
+  bottom: 90px;
+  background: rgba(0,0,0,0.6);
+  padding: 14px;
+  border-radius: 16px;
+  display: none;
+  gap: 10px;
+  color: white;
+  backdrop-filter: blur(10px);
+}
+
+.popup h4 {
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+.popup button {
+  background: rgba(255,255,255,0.15);
+  border: none;
+  color: white;
+  padding: 6px 12px;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+/* Theme Backgrounds — Warm / Light Shades */
+body.pink    { background: linear-gradient(180deg, #ffe4e1, #ffb6c1); }
+body.blue    { background: linear-gradient(180deg, #cce7ff, #99ccff); color: #000; }
+body.green   { background: linear-gradient(180deg, #d4f7d4, #9ce09c); color: #000; }
+body.purple  { background: linear-gradient(180deg, #e7d4ff, #c099ff); color: #000; }
+body.grey    { background: linear-gradient(180deg, #f0f0f0, #dcdcdc); color: #000; }
+body.violet  { background: linear-gradient(180deg, #f3e6ff, #cda4ff); color: #000; }
+body.yellow  { background: linear-gradient(180deg, #fffacd, #ffe066); color: #000; }
+body.black   { background: linear-gradient(180deg, #4d4d4d, #999999); color: #fff; }
+body.dark    { background: linear-gradient(180deg, #a3c4f3, #79a7ff); color: #000; } /* replaced dark with soft blue/light */
+body.rainy   { background: linear-gradient(180deg, #1c120e, #3b2a22); color: var(--white); } /* video will show via JS */
+
+/* Smooth transition for all theme changes */
+body { transition: background 0.7s ease, color 0.5s ease; }
+
+/* ✅ Background Video */
+#bgVideo {
+  position: fixed;
+  inset: 0; /* top:0; left:0; right:0; bottom:0 */
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+  display: none; /* default hidden, JS will show on rain theme */
+}
+
+@keyframes pulse {
+  0% { filter: brightness(1); }
+  50% { filter: brightness(1.2); }
+  100% { filter: brightness(1); }
+}
